@@ -14,7 +14,7 @@ angular.module('weddingApp', ['ngAnimate'])
         vm.brideName = 'Merna';
         vm.weddingDate = 'Saturday, March 28, 2026';
         vm.weddingTime = '4:00 PM';
-        vm.weddingLocation = 'The Rose Garden Estate, 123 Harmony Lane, Carmel, CA';
+        vm.weddingLocation = 'Abd Elmonam Rayad hall, Smohua, Alexandria, Egypt';
         vm.rsvpDeadline = 'March 28, 2026';
         vm.currentYear = new Date().getFullYear();
         
@@ -160,6 +160,6 @@ function openEnvelope() {
  * Open Directions in Google Maps
  */
 function openDirections() {
-    const address = encodeURIComponent('The Rose Garden Estate, 123 Harmony Lane, Carmel, CA');
-    window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+   // const address = encodeURIComponent('The Rose Garden Estate, 123 Harmony Lane, Carmel, CA');
+    window.open(`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.644084358553!2d29.97489772537895!3d31.202880462761044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c575529977a1%3A0x17635e666ae6eb61!2z2YXYs9is2K8g2KfZhNi02YfZitivINin2YTZgdix2YrZgiDYudio2K8g2KfZhNmF2YbYudmFINix2YrYp9i2ICjYs9mF2YjYrdmHKQ!5e0!3m2!1sar!2seg!4v1768845684244!5m2!1sar!2seg`, '_blank');
 }
