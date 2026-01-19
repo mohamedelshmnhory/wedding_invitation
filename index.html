@@ -139,9 +139,9 @@
             </div>
         </div>
 
-        <div class="scroll-indicator" onclick="document.querySelector('.story-section').scrollIntoView({behavior: 'smooth'})">
+        <!-- <div class="scroll-indicator" onclick="document.querySelector('.story-section').scrollIntoView({behavior: 'smooth'})">
             <i class="fas fa-chevron-down"></i>
-        </div>
+        </div> -->
     </section>
     
     <!-- Our Story Section -->
@@ -239,9 +239,9 @@
             </div>
             
             <div class="rsvp-form animate-fade-in animate-delay-1">
-                <p class="rsvp-intro">We'd be delighted to have you celebrate with us. Please RSVP by <strong>{{wedding.rsvpDeadline}}</strong>.</p>
+                <p class="rsvp-intro">We'd be delighted to have you celebrate with us.</p>
                 
-                <form data-ng-submit="wedding.submitRSVP()" data-ng-if="!wedding.rsvpSubmitted">
+                <!-- <form data-ng-submit="wedding.submitRSVP()" data-ng-if="!wedding.rsvpSubmitted">
                     <div class="form-group">
                         <label for="name">
                             <i class="fas fa-user"></i>
@@ -288,7 +288,7 @@
                         <i class="fas fa-paper-plane"></i> Submit RSVP
                     </button>
                 </form>
-                
+                 -->
                 <div data-ng-if="wedding.rsvpSubmitted" class="rsvp-message">
                     <i class="fas fa-check-circle"></i> {{wedding.rsvpResponseMessage}}
                 </div>
