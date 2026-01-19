@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-ng-app="weddingApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join us for Mohammed & Merna's special wedding celebration">
+    <title>Mohammed & Merna's Wedding Invitation</title>
+    
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+</head>
+<body data-ng-controller="WeddingController as wedding">
+    <!-- Header Section with Couple Names -->
+    <section class="header">
+        <h1 class="couple-names animate-fade-in">
+            <span>{{wedding.groomName}}</span>
+            <span class="and">&</span>
+            <span>{{wedding.brideName}}</span>
+        </h1>
+        <p class="tagline animate-fade-in animate-delay-1">Invite you to celebrate their wedding</p>
+        
+        <div class="date-location animate-fade-in animate-delay-2">
+            <h2 class="details-title">Wedding Details</h2>
+            
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="detail-text">
+                    <h3>Date & Time</h3>
+                    <p>{{wedding.weddingDate}} at {{wedding.weddingTime}}</p>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="detail-text">
+                    <h3>Venue</h3>
+                    <p>{{wedding.weddingLocation}}</p>
+                </div>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-item animate-float">
+                    <span class="countdown-number">{{wedding.countdown.days}}</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item animate-float" style="animation-delay: 0.5s;">
+                    <span class="countdown-number">{{wedding.countdown.hours}}</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item animate-float" style="animation-delay: 1s;">
+                    <span class="countdown-number">{{wedding.countdown.minutes}}</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item animate-float" style="animation-delay: 1.5s;">
+                    <span class="countdown-number">{{wedding.countdown.seconds}}</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" onclick="document.querySelector('.rsvp-section').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- RSVP Section -->
+    <section class="rsvp-section">
+        <div class="container">
+            <h2 class="rsvp-title animate-fade-in">Join Us For Our Special Day</h2>
+            
+            <div class="rsvp-form animate-fade-in animate-delay-1">
+                <p class="rsvp-intro">We'd be delighted to have you celebrate with us. Please RSVP by <strong>{{wedding.rsvpDeadline}}</strong>.</p>
+                
+                <form data-ng-submit="wedding.submitRSVP()" data-ng-if="!wedding.rsvpSubmitted">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i>
+                            <span>Your Name *</span>
+                        </label>
+                        <input type="text" id="name" class="form-control" data-ng-model="wedding.guest.name" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email Address *</span>
+                        </label>
+                        <input type="email" id="email" class="form-control" data-ng-model="wedding.guest.email" required placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Will you be attending? *</span>
+                        </label>
+                        <select id="attendance" class="form-control" data-ng-model="wedding.guest.attendance" required>
+                            <option value="">Please select...</option>
+                            <option value="yes">Yes, I'll be there! 🎉</option>
+                            <option value="no">Sorry, I can't make it</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" data-ng-if="wedding.guest.attendance === 'yes'">
+                        <label for="guestCount">
+                            <i class="fas fa-users"></i>
+                            <span>Number of Guests (including yourself)</span>
+                        </label>
+                        <select id="guestCount" class="form-control" data-ng-model="wedding.guest.guestCount">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-rsvp" data-ng-disabled="!wedding.guest.name || !wedding.guest.email || !wedding.guest.attendance">
+                        <i class="fas fa-paper-plane"></i> Submit RSVP
+                    </button>
+                </form>
+                
+                <div data-ng-if="wedding.rsvpSubmitted" class="rsvp-message">
+                    <i class="fas fa-check-circle"></i> {{wedding.rsvpResponseMessage}}
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.644084358553!2d29.97489772537895!3d31.202880462761044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c575529977a1%3A0x17635e666ae6eb61!2z2YXYs9is2K8g2KfZhNi02YfZitivINin2YTZgdix2YrZgiDYudio2K8g2KfZhNmF2YbYudmFINix2YrYp9i2ICjYs9mF2YjYrdmHKQ!5e0!3m2!1sar!2seg!4v1768845684244!5m2!1sar!2seg" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Wedding Venue Location">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-love">With love, {{wedding.groomName}} & {{wedding.brideName}}</p>
+            <p>Thank you for being part of our special day</p>
+            <p style="margin-top: 25px;">
+                Made with <i class="fas fa-heart heart"></i> for our wedding
+            </p>
+            <p class="footer-copyright">
+                &copy; {{wedding.currentYear}} | Wedding Invitation
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
