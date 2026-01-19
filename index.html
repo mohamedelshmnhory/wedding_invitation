@@ -2,7 +2,10 @@
 <html lang="en" data-ng-app="weddingApp">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="Join us for Mohammed & Merna's special wedding celebration">
     <title>Mohammed & Merna's Wedding Invitation</title>
     
@@ -18,67 +21,222 @@
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
 </head>
 <body data-ng-controller="WeddingController as wedding">
+    <!-- Envelope Overlay -->
+    <div class="envelope-overlay" id="envelopeOverlay" onclick="openEnvelope()">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div class="envelope-seal">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="envelope-text">
+                    <h2>You're Invited</h2>
+                    <p>Click to open</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (hidden initially) -->
+    <div class="main-content" id="mainContent">
     <!-- Header Section with Couple Names -->
     <section class="header">
-        <h1 class="couple-names animate-fade-in">
-            <span>{{wedding.groomName}}</span>
-            <span class="and">&</span>
-            <span>{{wedding.brideName}}</span>
-        </h1>
-        <p class="tagline animate-fade-in animate-delay-1">Invite you to celebrate their wedding</p>
+        <div class="header-overlay"></div>
+        <div class="floating-hearts">
+            <span class="heart-icon">💕</span>
+            <span class="heart-icon">💖</span>
+            <span class="heart-icon">💗</span>
+            <span class="heart-icon">💝</span>
+            <span class="heart-icon">💞</span>
+        </div>
         
-        <div class="date-location animate-fade-in animate-delay-2">
-            <h2 class="details-title">Wedding Details</h2>
-            
-            <div class="detail-item">
-                <div class="detail-icon">
-                    <i class="fas fa-calendar-alt"></i>
-                </div>
-                <div class="detail-text">
-                    <h3>Date & Time</h3>
-                    <p>{{wedding.weddingDate}} at {{wedding.weddingTime}}</p>
-                </div>
+        <div class="header-content">
+            <div class="ornamental-divider top-divider">
+                <span class="floral-icon">🌸</span>
             </div>
             
-            <div class="detail-item">
-                <div class="detail-icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="detail-text">
-                    <h3>Venue</h3>
-                    <p>{{wedding.weddingLocation}}</p>
-                </div>
+            <h1 class="couple-names animate-fade-in">
+                <span class="name-groom">{{wedding.groomName}}</span>
+                <span class="and">&</span>
+                <span class="name-bride">{{wedding.brideName}}</span>
+            </h1>
+            
+            <p class="tagline animate-fade-in animate-delay-1">Invite you to celebrate their wedding</p>
+            
+            <div class="ornamental-divider bottom-divider animate-fade-in animate-delay-1">
+                <span class="floral-icon">🌺</span>
             </div>
             
-            <div class="countdown">
-                <div class="countdown-item animate-float">
-                    <span class="countdown-number">{{wedding.countdown.days}}</span>
-                    <span class="countdown-label">Days</span>
+            <div class="date-location animate-fade-in animate-delay-2">
+                <h2 class="details-title">
+                    <span class="title-icon">💍</span>
+                    Wedding Details
+                    <span class="title-icon">💍</span>
+                </h2>
+                
+                <div class="details-grid">
+                    <div class="detail-card date-card">
+                        <div class="detail-card-icon">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="detail-card-content">
+                            <h3 class="detail-card-title">Date & Time</h3>
+                            <div class="detail-card-info">
+                                <div class="info-line">
+                                    <span class="info-label">Date</span>
+                                    <span class="info-value">{{wedding.weddingDate}}</span>
+                                </div>
+                                <div class="info-divider"></div>
+                                <div class="info-line">
+                                    <span class="info-label">Time</span>
+                                    <span class="info-value highlight-time">{{wedding.weddingTime}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="detail-card-decoration">📅</div>
+                    </div>
+                    
+                    <div class="detail-card venue-card">
+                        <div class="detail-card-icon">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                        </div>
+                        <div class="detail-card-content">
+                            <h3 class="detail-card-title">Venue</h3>
+                            <div class="detail-card-info">
+                                <p class="venue-name">{{wedding.weddingLocation}}</p>
+                                <div class="venue-action" onclick="openDirections()">
+                                    <i class="fas fa-directions"></i>
+                                    <span>Get Directions</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="detail-card-decoration">📍</div>
+                    </div>
                 </div>
-                <div class="countdown-item animate-float" style="animation-delay: 0.5s;">
-                    <span class="countdown-number">{{wedding.countdown.hours}}</span>
-                    <span class="countdown-label">Hours</span>
-                </div>
-                <div class="countdown-item animate-float" style="animation-delay: 1s;">
-                    <span class="countdown-number">{{wedding.countdown.minutes}}</span>
-                    <span class="countdown-label">Minutes</span>
-                </div>
-                <div class="countdown-item animate-float" style="animation-delay: 1.5s;">
-                    <span class="countdown-number">{{wedding.countdown.seconds}}</span>
-                    <span class="countdown-label">Seconds</span>
+                
+                <div class="countdown">
+                    <div class="countdown-item animate-float">
+                        <span class="countdown-number">{{wedding.countdown.days}}</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item animate-float" style="animation-delay: 0.5s;">
+                        <span class="countdown-number">{{wedding.countdown.hours}}</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item animate-float" style="animation-delay: 1s;">
+                        <span class="countdown-number">{{wedding.countdown.minutes}}</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item animate-float" style="animation-delay: 1.5s;">
+                        <span class="countdown-number">{{wedding.countdown.seconds}}</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="scroll-indicator" onclick="document.querySelector('.rsvp-section').scrollIntoView({behavior: 'smooth'})">
+        <div class="scroll-indicator" onclick="document.querySelector('.story-section').scrollIntoView({behavior: 'smooth'})">
             <i class="fas fa-chevron-down"></i>
         </div>
     </section>
     
-    <!-- RSVP Section -->
-    <section class="rsvp-section">
+    <!-- Our Story Section -->
+    <section class="story-section">
         <div class="container">
-            <h2 class="rsvp-title animate-fade-in">Join Us For Our Special Day</h2>
+            <div class="section-header">
+                <h2 class="section-title">Our Story</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="story-content">
+                <div class="story-card">
+                    <div class="story-icon">💑</div>
+                    <h3>How We Met</h3>
+                    <p>Two hearts, one destiny. Our journey began with a chance encounter that would change our lives forever. From that moment, we knew something special was beginning.</p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-icon">💕</div>
+                    <h3>Falling in Love</h3>
+                    <p>Every day together brought us closer. Through laughter, adventures, and quiet moments, we discovered that we were meant to be. Love found us when we least expected it.</p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-icon">💍</div>
+                    <h3>The Proposal</h3>
+                    <p>On a beautiful evening, surrounded by the people we love, we said "yes" to forever. Now, we're excited to celebrate this new chapter with all of you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Schedule Section -->
+    <section class="schedule-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Wedding Schedule</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>3:00 PM</h3>
+                        <h4>Welcome Reception</h4>
+                        <p>Join us for welcome drinks and light refreshments</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>4:00 PM</h3>
+                        <h4>Ceremony</h4>
+                        <p>Our special moment as we exchange vows</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>5:00 PM</h3>
+                        <h4>Photo Session</h4>
+                        <p>Capture beautiful memories together</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>6:00 PM</h3>
+                        <h4>Reception & Dinner</h4>
+                        <p>Celebrate with delicious food and dancing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- RSVP Section -->
+    <section class="rsvp-section" id="rsvp">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="rsvp-title">Join Us For Our Special Day</h2>
+                <div class="title-underline"></div>
+            </div>
             
             <div class="rsvp-form animate-fade-in animate-delay-1">
                 <p class="rsvp-intro">We'd be delighted to have you celebrate with us. Please RSVP by <strong>{{wedding.rsvpDeadline}}</strong>.</p>
@@ -136,6 +294,10 @@
                 </div>
                 
                 <div class="map-container">
+                    <div class="map-header">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Venue Location</h3>
+                    </div>
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.644084358553!2d29.97489772537895!3d31.202880462761044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c575529977a1%3A0x17635e666ae6eb61!2z2YXYs9is2K8g2KfZhNi02YfZitivINin2YTZgdix2YrZgiDYudio2K8g2KfZhNmF2YbYudmFINix2YrYp9i2ICjYs9mF2YjYrdmHKQ!5e0!3m2!1sar!2seg!4v1768845684244!5m2!1sar!2seg" 
                             allowfullscreen="" 
                             loading="lazy" 
@@ -150,16 +312,28 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p class="footer-love">With love, {{wedding.groomName}} & {{wedding.brideName}}</p>
-            <p>Thank you for being part of our special day</p>
-            <p style="margin-top: 25px;">
-                Made with <i class="fas fa-heart heart"></i> for our wedding
-            </p>
-            <p class="footer-copyright">
-                &copy; {{wedding.currentYear}} | Wedding Invitation
-            </p>
+            <div class="footer-content">
+                <div class="footer-main">
+                    <p class="footer-love">With love, {{wedding.groomName}} & {{wedding.brideName}}</p>
+                    <p class="footer-message">Thank you for being part of our special day</p>
+                </div>
+                
+                <div class="footer-divider"></div>
+                
+                <div class="footer-bottom">
+                    <p class="footer-heart">
+                        Made with <i class="fas fa-heart heart"></i> for our wedding
+                    </p>
+                    <p class="footer-copyright">
+                        &copy; {{wedding.currentYear}} | Wedding Invitation
+                    </p>
+                </div>
+            </div>
         </div>
     </footer>
+
+    </div>
+    <!-- End Main Content -->
 
     <!-- Custom JavaScript -->
     <script src="js/app.js"></script>

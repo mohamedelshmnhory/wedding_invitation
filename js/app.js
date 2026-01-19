@@ -124,3 +124,42 @@ angular.module('weddingApp', ['ngAnimate'])
             }
         });
     });
+
+/**
+ * Envelope Opening Function
+ * Handles the envelope opening animation
+ */
+function openEnvelope() {
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const mainContent = document.getElementById('mainContent');
+    
+    if (envelopeOverlay && !envelopeOverlay.classList.contains('opening')) {
+        // Add opening class to trigger animations
+        envelopeOverlay.classList.add('opening');
+        
+        // Show main content after envelope starts opening
+        setTimeout(function() {
+            if (mainContent) {
+                mainContent.classList.add('visible');
+            }
+        }, 300);
+        
+        // Remove envelope overlay after animation completes
+        setTimeout(function() {
+            if (envelopeOverlay) {
+                envelopeOverlay.style.display = 'none';
+            }
+        }, 1500);
+    }
+}
+
+// Optional: Auto-open envelope after a delay (remove if you want manual click only)
+// setTimeout(openEnvelope, 2000);
+
+/**
+ * Open Directions in Google Maps
+ */
+function openDirections() {
+    const address = encodeURIComponent('The Rose Garden Estate, 123 Harmony Lane, Carmel, CA');
+    window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+}
