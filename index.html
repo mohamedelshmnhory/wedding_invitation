@@ -23,16 +23,43 @@
 <body data-ng-controller="WeddingController as wedding">
     <!-- Envelope Overlay -->
     <div class="envelope-overlay" id="envelopeOverlay" onclick="openEnvelope()">
-        <div class="envelope">
-            <div class="envelope-flap"></div>
-            <div class="envelope-body">
-                <div class="envelope-seal">
-                    <i class="fas fa-heart"></i>
+        <div class="envelope-wrapper">
+            <div class="envelope-shine"></div>
+            <div class="envelope">
+                <div class="envelope-flap">
+                    <div class="flap-inner"></div>
+                    <div class="flap-shine"></div>
                 </div>
-                <div class="envelope-text">
-                    <h2>You're Invited</h2>
-                    <p>Click to open</p>
+                <div class="envelope-body">
+                    <div class="envelope-pattern"></div>
+                    <div class="envelope-seal">
+                        <div class="seal-ring"></div>
+                        <div class="seal-center">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="seal-shine"></div>
+                    </div>
+                    <div class="envelope-text">
+                        <div class="text-decoration-top">💌</div>
+                        <h2>You're Invited</h2>
+                        <p class="subtitle">To Our Special Day</p>
+                        <p class="instruction">Tap to open</p>
+                        <div class="text-decoration-bottom">✨</div>
+                    </div>
+                    <div class="envelope-corners">
+                        <span class="corner corner-tl">💝</span>
+                        <span class="corner corner-tr">💝</span>
+                        <span class="corner corner-bl">💝</span>
+                        <span class="corner corner-br">💝</span>
+                    </div>
                 </div>
+            </div>
+            <div class="envelope-particles">
+                <span class="particle">✨</span>
+                <span class="particle">💫</span>
+                <span class="particle">⭐</span>
+                <span class="particle">✨</span>
+                <span class="particle">💫</span>
             </div>
         </div>
     </div>

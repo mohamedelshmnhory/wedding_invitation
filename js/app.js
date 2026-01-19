@@ -163,3 +163,45 @@ function openDirections() {
    // const address = encodeURIComponent('The Rose Garden Estate, 123 Harmony Lane, Carmel, CA');
     window.open(`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.644084358553!2d29.97489772537895!3d31.202880462761044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c575529977a1%3A0x17635e666ae6eb61!2z2YXYs9is2K8g2KfZhNi02YfZitivINin2YTZgdix2YrZgiDYudio2K8g2KfZhNmF2YbYudmFINix2YrYp9i2ICjYs9mF2YjYrdmHKQ!5e0!3m2!1sar!2seg!4v1768845684244!5m2!1sar!2seg`, '_blank');
 }
+
+/**
+ * Set envelope flap size dynamically for perfect responsiveness
+ */
+function setEnvelopeFlapSize() {
+    const envelope = document.querySelector('.envelope');
+    if (!envelope) return;
+    
+    const envelopeWidth = envelope.offsetWidth;
+    const flapHeight = Math.min(envelopeWidth * 0.31, 130);
+    const halfWidth = envelopeWidth / 2;
+    
+    const flap = document.querySelector('.envelope-flap');
+    const flapInner = document.querySelector('.flap-inner');
+    
+    if (flap) {
+        flap.style.borderLeftWidth = halfWidth + 'px';
+        flap.style.borderRightWidth = halfWidth + 'px';
+        flap.style.borderTopWidth = flapHeight + 'px';
+    }
+    
+    if (flapInner) {
+        flapInner.style.top = '-' + flapHeight + 'px';
+        flapInner.style.left = '-' + halfWidth + 'px';
+        flapInner.style.borderLeftWidth = halfWidth + 'px';
+        flapInner.style.borderRightWidth = halfWidth + 'px';
+        flapInner.style.borderTopWidth = flapHeight + 'px';
+    }
+}
+
+// Set envelope size on load and resize for perfect responsiveness
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(setEnvelopeFlapSize, 100);
+    });
+} else {
+    setTimeout(setEnvelopeFlapSize, 100);
+}
+
+window.addEventListener('resize', function() {
+    setEnvelopeFlapSize();
+});
